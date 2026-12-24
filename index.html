@@ -1,36 +1,122 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1220"><title>اسکنر بازار کریپتو</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<title>اسکنر بازار کریپتو</title>
 <style>
 :root{color-scheme:dark;font-family:Tahoma,Arial,sans-serif;background:#0b1220;color:#edf3ff}
-*{box-sizing:border-box}body{margin:0;padding:22px}main{max-width:980px;margin:auto}
+*{box-sizing:border-box}
+body{margin:0;padding:22px}
+main{max-width:980px;margin:auto}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-h1{font-size:clamp(23px,4vw,32px);margin:0 0 8px}.muted{color:#9eacc2;font-size:13px}
+h1{font-size:clamp(23px,4vw,32px);margin:0 0 8px}
+.muted{color:#9eacc2;font-size:13px}
 button{padding:11px 16px;border:0;border-radius:10px;background:#2563eb;color:white;font-size:15px}
 #status,.card{background:#121e32;border:1px solid #293b58;border-radius:14px;padding:16px;margin:16px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:16px}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:right;padding:12px 6px;border-bottom:1px solid #293b58}
-th{color:#9eacc2;font-weight:500}.up{color:#34d399}.down{color:#fb7185}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:right;padding:12px 6px;border-bottom:1px solid #293b58}
+th{color:#9eacc2;font-weight:500}
+.up{color:#34d399}
+.down{color:#fb7185}
 .note{font-size:12px;line-height:1.9;color:#9eacc2}
 @media(max-width:500px){body{padding:12px}.card{padding:12px}th,td{font-size:11px;padding:10px 4px}}
-</style></head>
-<body><main>
-<header><div><h1>اسکنر بازار کریپتو</h1><div class="muted">پایش عمومی بازار نوبیتکس و والکس</div></div><button id="refresh">بروزرسانی ↻</button></header>
-<div id="status">در حال دریافت داده‌ها…</div>
-<div class="grid">
-<section class="card"><h2>نوبیتکس</h2><div class="muted">۵ بازار برتر بر اساس حجم مقصد گزارش‌شده</div><div style="overflow-x:auto"><table><thead><tr><th>بازار</th><th>قیمت آخر</th><th>تغییر ۲۴س</th><th>حجم مقصد</th></tr></thead><tbody id="n"><tr><td colspan="4">در انتظار داده…</td></tr></tbody></table></div></section>
-<section class="card"><h2>والکس</h2><div class="muted">۵ بازار برتر بر اساس ارزش معاملات ۲۴ ساعته</div><div style="overflow-x:auto"><table><thead><tr><th>بازار</th><th>قیمت آخر</th><th>تغییر ۲۴س</th><th>ارزش مظنه</th></tr></thead><tbody id="w"><tr><td colspan="4">در انتظار داده…</td></tr></tbody></table></div></section>
+</style>
+</head>
+<body>
+<main>
+<header>
+<div>
+<h1>اسکنر بازار کریپتو</h1>
+<div class="muted">پایش بازار نوبیتکس و بازار جهانی</div>
 </div>
-<p class="note">این ابزار فقط داده‌های عمومی بازار را نمایش می‌دهد و سفارش خرید یا فروش ثبت نمی‌کند. داده‌ها ممکن است به‌دلیل محدودیت شبکه یا API در دسترس نباشند. در صورت مسدود شدن درخواست مستقیم مرورگر (CORS)، برای میزبانی آنلاین به پراکسی سمت سرور نیاز است.</p>
+<button id="refresh">بروزرسانی ↻</button>
+</header>
+
+<div id="status">در حال دریافت داده‌ها…</div>
+
+<div class="grid">
+<section class="card">
+<h2>نوبیتکس</h2>
+<div class="muted">۵ بازار برتر بر اساس حجم مقصد</div>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>بازار</th><th>قیمت آخر</th><th>تغییر ۲۴س</th><th>حجم مقصد</th></tr></thead>
+<tbody id="n"><tr><td colspan="4">در انتظار داده…</td></tr></tbody>
+</table>
+</div>
+</section>
+
+<section class="card">
+<h2>بازار جهانی</h2>
+<div class="muted">۵ ارز برتر بر اساس حجم معاملات ۲۴ ساعته (USD)</div>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>ارز</th><th>قیمت (USD)</th><th>تغییر ۲۴س</th><th>حجم (USD)</th></tr></thead>
+<tbody id="w"><tr><td colspan="4">در انتظار داده…</td></tr></tbody>
+</table>
+</div>
+</section>
+</div>
+
+<p class="note">
+این ابزار فقط داده‌های عمومی بازار را نمایش می‌دهد و سفارش خرید یا فروش ثبت نمی‌کند.
+اطلاعات بازار جهانی از CoinGecko دریافت می‌شود. داده‌ها ممکن است به‌دلیل محدودیت شبکه یا API در دسترس نباشند.
+</p>
+
 <script>
 const fmt=(x,d=2)=>Number.isFinite(Number(x))?new Intl.NumberFormat('fa-IR',{maximumFractionDigits:d}).format(Number(x)):'—';
+
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function line(x){let c=Number(x.change);return '<tr><td><b>'+esc(x.symbol)+'</b></td><td>'+fmt(x.price,8)+'</td><td class="'+(c>=0?'up':'down')+'">'+(c>0?'+':'')+fmt(c)+'٪</td><td>'+fmt(x.volume)+'</td></tr>'}
-async function json(url){let r=await fetch(url,{headers:{Accept:'application/json'}});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
-async function nobitex(){let j=await json('https://apiv2.nobitex.ir/market/stats');if(!j.stats)throw Error('پاسخ نامعتبر');let a=Object.entries(j.stats).filter(([k,v])=>v&&v.latest&&v.volumeDst&&k!=='global').map(([k,v])=>({symbol:k.toUpperCase(),price:v.latest,change:v.dayChange,volume:v.volumeDst})).sort((a,b)=>Number(b.volume)-Number(a.volume)).slice(0,5);document.querySelector('#n').innerHTML=a.map(line).join('')||'<tr><td colspan="4">داده‌ای موجود نیست</td></tr>'}
-async function wallex(){let j=await json('https://api.wallex.ir/v1/markets');let s=j?.result?.symbols;if(!s)throw Error('پاسخ نامعتبر');let a=Object.values(s).filter(x=>x.stats).map(x=>({symbol:x.symbol,price:x.stats.lastPrice,change:x.stats['24h_ch'],volume:x.stats['24h_quoteVolume']})).sort((a,b)=>Number(b.volume)-Number(a.volume)).slice(0,5);document.querySelector('#w').innerHTML=a.map(line).join('')||'<tr><td colspan="4">داده‌ای موجود نیست</td></tr>'}
-async function load(){document.querySelector('#status').textContent='در حال بروزرسانی…';let r=await Promise.allSettled([nobitex(),wallex()]);let e=r.map((x,i)=>x.status==='rejected'?(i?'والکس':'نوبیتکس')+': '+x.reason.message:null).filter(Boolean);document.querySelector('#status').textContent=e.length?'خطا در دریافت بعضی داده‌ها: '+e.join(' | '):'داده‌ها با موفقیت دریافت شدند — آخرین بروزرسانی: '+new Date().toLocaleTimeString('fa-IR')}
-document.querySelector('#refresh').addEventListener('click',load);load();setInterval(load,60000);
-</script></main></body></html>
+
+function line(x){
+let c=Number(x.change);
+return '<tr><td><b>'+esc(x.symbol)+'</b></td><td>'+fmt(x.price,8)+'</td><td class="'+(c>=0?'up':'down')+'">'+(c>0?'+':'')+fmt(c)+'٪</td><td>'+fmt(x.volume)+'</td></tr>';
+}
+
+async function json(url){
+let r=await fetch(url,{headers:{Accept:'application/json'}});
+if(!r.ok)throw Error('HTTP '+r.status);
+return r.json();
+}
+
+async function nobitex(){
+let j=await json('https://apiv2.nobitex.ir/market/stats');
+if(!j.stats)throw Error('پاسخ نامعتبر');
+let a=Object.entries(j.stats)
+.filter(([k,v])=>v&&v.latest&&v.volumeDst&&k!=='global')
+.map(([k,v])=>({symbol:k.toUpperCase(),price:v.latest,change:v.dayChange,volume:v.volumeDst}))
+.sort((a,b)=>Number(b.volume)-Number(a.volume))
+.slice(0,5);
+document.querySelector('#n').innerHTML=a.map(line).join('')||'<tr><td colspan="4">داده‌ای موجود نیست</td></tr>';
+}
+
+async function globalMarkets(){
+let url='https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=volume_desc&per_page=5&page=1&sparkline=false';
+let a=await json(url);
+if(!Array.isArray(a))throw Error('پاسخ نامعتبر');
+let rows=a.map(x=>({
+symbol:String(x.symbol||'').toUpperCase(),
+price:x.current_price,
+change:x.price_change_percentage_24h,
+volume:x.total_volume
+}));
+document.querySelector('#w').innerHTML=rows.map(line).join('')||'<tr><td colspan="4">داده‌ای موجود نیست</td></tr>';
+}
+
+async function load(){
+document.querySelector('#status').textContent='در حال بروزرسانی…';
+let r=await Promise.allSettled([nobitex(),globalMarkets()]);
+let e=r.map((x,i)=>x.status==='rejected'?(i?'بازار جهانی':'نوبیتکس')+': '+x.reason.message:null).filter(Boolean);
+document.querySelector('#status').textContent=e.length?'خطا در دریافت بعضی داده‌ها: '+e.join(' | '):'داده‌ها با موفقیت دریافت شدند — آخرین بروزرسانی: '+new Date().toLocaleTimeString('fa-IR');
+}
+
+document.querySelector('#refresh').addEventListener('click',load);
+load();
+setInterval(load,60000);
+</script>
+</main>
+</body>
+</html>
