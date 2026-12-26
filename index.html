@@ -1,122 +1,483 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="fa" dir="rtl">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1220">
-<title>اسکنر بازار کریپتو</title>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>اسکنر هوشمند بازار کریپتو</title>
+
 <style>
-:root{color-scheme:dark;font-family:Tahoma,Arial,sans-serif;background:#0b1220;color:#edf3ff}
+
 *{box-sizing:border-box}
-body{margin:0;padding:22px}
-main{max-width:980px;margin:auto}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-h1{font-size:clamp(23px,4vw,32px);margin:0 0 8px}
-.muted{color:#9eacc2;font-size:13px}
-button{padding:11px 16px;border:0;border-radius:10px;background:#2563eb;color:white;font-size:15px}
-#status,.card{background:#121e32;border:1px solid #293b58;border-radius:14px;padding:16px;margin:16px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:16px}
+
+body{margin:0;padding:16px;background:#0b1220;color:#e5e7eb;font-family:Tahoma,Arial,sans-serif}
+
+h1{font-size:22px;color:#60a5fa}
+
+h2{font-size:18px;margin-top:26px;color:#93c5fd}
+
+p,.muted{color:#9ca3af;font-size:13px;line-height:1.9}
+
+.panel,.card{background:#151f31;border:1px solid #29364b;border-radius:12px;padding:14px;margin:12px 0}
+
+button{background:#2563eb;color:white;border:0;border-radius:9px;padding:12px 18px;font-size:15px}
+
+button:disabled{opacity:.5}
+
 table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{text-align:right;padding:12px 6px;border-bottom:1px solid #293b58}
-th{color:#9eacc2;font-weight:500}
-.up{color:#34d399}
-.down{color:#fb7185}
-.note{font-size:12px;line-height:1.9;color:#9eacc2}
-@media(max-width:500px){body{padding:12px}.card{padding:12px}th,td{font-size:11px;padding:10px 4px}}
+
+th,td{padding:10px 6px;border-bottom:1px solid #29364b;text-align:center}
+
+th{color:#93c5fd}
+
+.green{color:#4ade80}.red{color:#f87171}.yellow{color:#facc15}
+
+.pill{display:inline-block;padding:5px 9px;border-radius:7px;background:#26364d;margin:3px;font-size:12px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+
+.card h3{margin:4px 0 10px;font-size:16px}
+
+.big{font-size:19px;font-weight:bold}
+
+.row{display:flex;justify-content:space-between;gap:8px;margin:8px 0;font-size:13px}
+
+hr{border:0;border-top:1px solid #29364b;margin:12px 0}
+
+.error{color:#fca5a5}
+
 </style>
+
 </head>
+
 <body>
-<main>
-<header>
-<div>
-<h1>اسکنر بازار کریپتو</h1>
-<div class="muted">پایش بازار نوبیتکس و بازار جهانی</div>
-</div>
-<button id="refresh">بروزرسانی ↻</button>
-</header>
 
-<div id="status">در حال دریافت داده‌ها…</div>
+<h1>📊 اسکنر بازار ارز دیجیتال</h1>
 
-<div class="grid">
-<section class="card">
-<h2>نوبیتکس</h2>
-<div class="muted">۵ بازار برتر بر اساس حجم مقصد</div>
-<div style="overflow-x:auto">
-<table>
-<thead><tr><th>بازار</th><th>قیمت آخر</th><th>تغییر ۲۴س</th><th>حجم مقصد</th></tr></thead>
-<tbody id="n"><tr><td colspan="4">در انتظار داده…</td></tr></tbody>
-</table>
-</div>
-</section>
+<p>داده‌های نوبیتکس و بازار جهانی به‌همراه تحلیل تکنیکال چندتایم‌فریمی</p>
 
-<section class="card">
-<h2>بازار جهانی</h2>
-<div class="muted">۵ ارز برتر بر اساس حجم معاملات ۲۴ ساعته (USD)</div>
-<div style="overflow-x:auto">
-<table>
-<thead><tr><th>ارز</th><th>قیمت (USD)</th><th>تغییر ۲۴س</th><th>حجم (USD)</th></tr></thead>
-<tbody id="w"><tr><td colspan="4">در انتظار داده…</td></tr></tbody>
-</table>
-</div>
-</section>
+<div class="panel">
+
+  <button id="refreshBtn" onclick="refreshAll()">به‌روزرسانی اسکنر</button>
+
+  <span id="status" class="muted">در حال آماده‌سازی...</span>
+
+  <p>اسکن خودکار هر ۵ دقیقه انجام می‌شود. این ابزار فقط تحلیل و سیگنال نمایش می‌دهد و سفارش خرید یا فروش ثبت نمی‌کند.</p>
+
 </div>
 
-<p class="note">
-این ابزار فقط داده‌های عمومی بازار را نمایش می‌دهد و سفارش خرید یا فروش ثبت نمی‌کند.
-اطلاعات بازار جهانی از CoinGecko دریافت می‌شود. داده‌ها ممکن است به‌دلیل محدودیت شبکه یا API در دسترس نباشند.
+<h2>بازار نوبیتکس – ۵ بازار پرحجم</h2>
+
+<div class="panel" id="nobitex">در حال دریافت اطلاعات...</div>
+
+<h2>بازار جهانی – ۵ ارز پرحجم</h2>
+
+<div class="panel" id="global">در حال دریافت اطلاعات...</div>
+
+<h2>سیگنال‌های کوتاه‌مدت، میان‌مدت و بلندمدت</h2>
+
+<p>تایم‌فریم‌ها: ۵ دقیقه، ۱۵ دقیقه، ۱ ساعت، ۴ ساعت و روزانه</p>
+
+<div id="signals" class="grid"><div class="panel">در حال بررسی کندل‌ها...</div></div>
+
+<h2>حرکت‌های شارپ بازار</h2>
+
+<div id="sharp" class="panel">در حال بررسی...</div>
+
+<div class="panel">
+
+<h2>راهنمای ریسک</h2>
+
+<p>
+
+حداکثر اهرم پیشنهادی این اسکنر ۵ برابر است. قیمت ورود، حد ضرر و اهداف بر اساس قیمت خود دارایی و نوسان بازار محاسبه می‌شوند؛ اهرم این قیمت‌ها را تغییر نمی‌دهد، اما سود و زیان درصدی حساب را چند برابر می‌کند.
+
 </p>
 
+<p>
+
+امتیاز قدرت، امتیاز تکنیکال است و احتمال قطعی موفقیت معامله نیست. کارمزد، لغزش قیمت و قیمت لیکوییدشدن در محاسبات لحاظ نشده‌اند. قبل از هر تصمیم، داده‌ها و شرایط صرافی را بررسی کن.
+
+</p>
+
+</div>
+
 <script>
-const fmt=(x,d=2)=>Number.isFinite(Number(x))?new Intl.NumberFormat('fa-IR',{maximumFractionDigits:d}).format(Number(x)):'—';
 
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const symbols = [
 
-function line(x){
-let c=Number(x.change);
-return '<tr><td><b>'+esc(x.symbol)+'</b></td><td>'+fmt(x.price,8)+'</td><td class="'+(c>=0?'up':'down')+'">'+(c>0?'+':'')+fmt(c)+'٪</td><td>'+fmt(x.volume)+'</td></tr>';
+  {s:"BTCUSDT", name:"بیت‌کوین"},
+
+  {s:"ETHUSDT", name:"اتریوم"},
+
+  {s:"BNBUSDT", name:"بایننس‌کوین"},
+
+  {s:"SOLUSDT", name:"سولانا"},
+
+  {s:"XRPUSDT", name:"ریپل"}
+
+];
+
+const frames = [
+
+  {id:"5m",label:"۵ دقیقه"},
+
+  {id:"15m",label:"۱۵ دقیقه"},
+
+  {id:"1h",label:"۱ ساعت"},
+
+  {id:"4h",label:"۴ ساعت"},
+
+  {id:"1d",label:"روزانه"}
+
+];
+
+const $ = id => document.getElementById(id);
+
+const fmt = n => Number(n).toLocaleString("en-US",{maximumFractionDigits:8});
+
+const pct = n => (n>=0?"+":"")+Number(n).toFixed(2)+"%";
+
+async function getJSON(url){
+
+  const r=await fetch(url,{headers:{Accept:"application/json"}});
+
+  if(!r.ok) throw new Error("HTTP "+r.status);
+
+  return r.json();
+
 }
 
-async function json(url){
-let r=await fetch(url,{headers:{Accept:'application/json'}});
-if(!r.ok)throw Error('HTTP '+r.status);
-return r.json();
+async function loadNobitex(){
+
+  try{
+
+    const j=await getJSON("https://apiv2.nobitex.ir/market/stats");
+
+    if(!j.stats) throw new Error("پاسخ نامعتبر");
+
+    const rows=Object.entries(j.stats)
+
+      .filter(([k,v])=>k!=="global" && v.latest && v.volumeDst)
+
+      .map(([k,v])=>({symbol:k.toUpperCase(),price:Number(v.latest),change:Number(v.dayChange||0),volume:Number(v.volumeDst)}))
+
+      .sort((a,b)=>b.volume-a.volume).slice(0,5);
+
+    $("nobitex").innerHTML=makeMarketTable(rows);
+
+  }catch(e){
+
+    $("nobitex").innerHTML='<span class="error">خطا در دریافت نوبیتکس: '+e.message+'</span>';
+
+  }
+
 }
 
-async function nobitex(){
-let j=await json('https://apiv2.nobitex.ir/market/stats');
-if(!j.stats)throw Error('پاسخ نامعتبر');
-let a=Object.entries(j.stats)
-.filter(([k,v])=>v&&v.latest&&v.volumeDst&&k!=='global')
-.map(([k,v])=>({symbol:k.toUpperCase(),price:v.latest,change:v.dayChange,volume:v.volumeDst}))
-.sort((a,b)=>Number(b.volume)-Number(a.volume))
-.slice(0,5);
-document.querySelector('#n').innerHTML=a.map(line).join('')||'<tr><td colspan="4">داده‌ای موجود نیست</td></tr>';
+async function loadGlobal(){
+
+  try{
+
+    const url="https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=volume_desc&per_page=5&page=1&sparkline=false&price_change_percentage=24h";
+
+    const rows=await getJSON(url);
+
+    $("global").innerHTML=`
+
+      <table><tr><th>ارز</th><th>قیمت دلار</th><th>تغییر ۲۴ساعت</th><th>حجم ۲۴ساعت</th></tr>
+
+      ${rows.map(x=>`<tr><td>${x.symbol.toUpperCase()}</td><td>${fmt(x.current_price)}</td><td class="${x.price_change_percentage_24h>=0?'green':'red'}">${pct(x.price_change_percentage_24h||0)}</td><td>${fmt(x.total_volume)}</td></tr>`).join("")}
+
+      </table>`;
+
+  }catch(e){
+
+    $("global").innerHTML='<span class="error">خطا در دریافت بازار جهانی: '+e.message+'</span>';
+
+  }
+
 }
 
-async function globalMarkets(){
-let url='https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=volume_desc&per_page=5&page=1&sparkline=false';
-let a=await json(url);
-if(!Array.isArray(a))throw Error('پاسخ نامعتبر');
-let rows=a.map(x=>({
-symbol:String(x.symbol||'').toUpperCase(),
-price:x.current_price,
-change:x.price_change_percentage_24h,
-volume:x.total_volume
-}));
-document.querySelector('#w').innerHTML=rows.map(line).join('')||'<tr><td colspan="4">داده‌ای موجود نیست</td></tr>';
+function makeMarketTable(rows){
+
+  if(!rows.length) return "اطلاعاتی دریافت نشد.";
+
+  return `<table><tr><th>بازار</th><th>قیمت</th><th>تغییر روزانه</th><th>حجم</th></tr>
+
+  ${rows.map(x=>`<tr><td>${x.symbol}</td><td>${fmt(x.price)}</td><td class="${x.change>=0?'green':'red'}">${pct(x.change)}</td><td>${fmt(x.volume)}</td></tr>`).join("")}</table>`;
+
 }
 
-async function load(){
-document.querySelector('#status').textContent='در حال بروزرسانی…';
-let r=await Promise.allSettled([nobitex(),globalMarkets()]);
-let e=r.map((x,i)=>x.status==='rejected'?(i?'بازار جهانی':'نوبیتکس')+': '+x.reason.message:null).filter(Boolean);
-document.querySelector('#status').textContent=e.length?'خطا در دریافت بعضی داده‌ها: '+e.join(' | '):'داده‌ها با موفقیت دریافت شدند — آخرین بروزرسانی: '+new Date().toLocaleTimeString('fa-IR');
+function ema(values,period){
+
+  const k=2/(period+1);
+
+  let e=values.slice(0,period).reduce((a,b)=>a+b,0)/period;
+
+  for(let i=period;i<values.length;i++) e=values[i]*k+e*(1-k);
+
+  return e;
+
 }
 
-document.querySelector('#refresh').addEventListener('click',load);
-load();
-setInterval(load,60000);
+function rsi(values,period=14){
+
+  let gains=0,losses=0;
+
+  for(let i=values.length-period;i<values.length;i++){
+
+    const d=values[i]-values[i-1];
+
+    if(d>0) gains+=d; else losses-=d;
+
+  }
+
+  const avgGain=gains/period,avgLoss=losses/period;
+
+  if(avgLoss===0) return 100;
+
+  return 100-(100/(1+avgGain/avgLoss));
+
+}
+
+function atr(candles,period=14){
+
+  let sum=0;
+
+  for(let i=candles.length-period;i<candles.length;i++){
+
+    const c=candles[i],p=candles[i-1];
+
+    sum+=Math.max(c.high-c.low,Math.abs(c.high-p.close),Math.abs(c.low-p.close));
+
+  }
+
+  return sum/period;
+
+}
+
+async function getCandles(symbol,interval){
+
+  const url=`https://data-api.binance.vision/api/v3/klines?symbol=${symbol}&interval=${interval}&limit=100`;
+
+  const raw=await getJSON(url);
+
+  return raw.map(x=>({
+
+    open:Number(x[1]),high:Number(x[2]),low:Number(x[3]),
+
+    close:Number(x[4]),volume:Number(x[5])
+
+  }));
+
+}
+
+function analyze(candles){
+
+  if(candles.length<40) throw new Error("کندل کافی نیست");
+
+  const closes=candles.map(c=>c.close);
+
+  const last=closes[closes.length-1];
+
+  const e9=ema(closes,9),e21=ema(closes,21),rv=rsi(closes),av=atr(candles);
+
+  let direction="خنثی";
+
+  if(e9>e21 && rv>=50 && rv<72) direction="LONG";
+
+  if(e9<e21 && rv<=50 && rv>28) direction="SHORT";
+
+  const score=Math.min(95,Math.round(50+Math.abs(e9-e21)/last*1800+Math.abs(rv-50)*0.7));
+
+  const stopDistance=av*1.5;
+
+  const entry=last;
+
+  const stop=direction==="LONG"?entry-stopDistance:direction==="SHORT"?entry+stopDistance:null;
+
+  const targets=direction==="LONG"
+
+    ?[entry+stopDistance,entry+stopDistance*2,entry+stopDistance*3]
+
+    :direction==="SHORT"
+
+      ?[entry-stopDistance,entry-stopDistance*2,entry-stopDistance*3]:[];
+
+  const previous=candles[candles.length-2];
+
+  const candleMove=((last-previous.close)/previous.close)*100;
+
+  const avgVol=candles.slice(-21,-1).reduce((a,c)=>a+c.volume,0)/20;
+
+  const volRatio=avgVol?candles[candles.length-1].volume/avgVol:0;
+
+  return {direction,score,entry,stop,targets,rsi:rv,atr:av,e9,e21,candleMove,volRatio};
+
+}
+
+function signalCard(symbol,frame,a){
+
+  const isLong=a.direction==="LONG",isShort=a.direction==="SHORT";
+
+  const cls=isLong?"green":isShort?"red":"yellow";
+
+  const direction=isLong?"خرید / LONG":isShort?"فروش / SHORT":"بدون سیگنال";
+
+  return `<div class="card">
+
+    <h3>${symbol.name} <span class="pill">${frame.label}</span></h3>
+
+    <div class="big ${cls}">${direction}</div>
+
+    <div class="row"><span>قدرت تکنیکال</span><b>${a.score} از ۱۰۰</b></div>
+
+    <div class="row"><span>قیمت ورود</span><b>${fmt(a.entry)}</b></div>
+
+    ${a.stop!==null?`
+
+      <div class="row"><span>حد ضرر</span><b class="red">${fmt(a.stop)}</b></div>
+
+      <div class="row"><span>حد سود ۱</span><b class="green">${fmt(a.targets[0])}</b></div>
+
+      <div class="row"><span>حد سود ۲</span><b class="green">${fmt(a.targets[1])}</b></div>
+
+      <div class="row"><span>حد سود ۳</span><b class="green">${fmt(a.targets[2])}</b></div>
+
+      <div class="row"><span>نسبت ریسک به بازده هدف ۲</span><b>۱ به ۲</b></div>
+
+    `:"<p>شرایط ورود کامل نیست؛ بهتر است فعلاً معامله‌ای انجام نشود.</p>"}
+
+    <hr>
+
+    <div class="row"><span>RSI</span><b>${a.rsi.toFixed(1)}</b></div>
+
+    <div class="row"><span>حداکثر اهرم</span><b>۵ برابر</b></div>
+
+  </div>`;
+
+}
+
+async function scanSymbol(symbol){
+
+  const results=[];
+
+  for(const frame of frames){
+
+    try{
+
+      const candles=await getCandles(symbol.s,frame.id);
+
+      results.push({frame,analysis:analyze(candles),error:null});
+
+    }catch(e){
+
+      results.push({frame,error:e.message});
+
+    }
+
+  }
+
+  return {symbol,results};
+
+}
+
+async function loadSignals(){
+
+  $("signals").innerHTML='<div class="panel">در حال دریافت کندل‌ها و محاسبه سیگنال‌ها...</div>';
+
+  $("sharp").textContent="در حال بررسی حرکت‌های شارپ...";
+
+  const all=[];
+
+  for(const s of symbols){
+
+    all.push(await scanSymbol(s));
+
+  }
+
+  let cards=[],sharp=[];
+
+  for(const item of all){
+
+    const valid=item.results.filter(x=>x.analysis);
+
+    const directions=valid.filter(x=>x.analysis.direction!=="خنثی").map(x=>x.analysis.direction);
+
+    const longs=directions.filter(x=>x==="LONG").length;
+
+    const shorts=directions.filter(x=>x==="SHORT").length;
+
+    let agreement="تأیید چندتایم‌فریمی ندارد";
+
+    if(longs>=3) agreement="هم‌جهتی صعودی در چند تایم‌فریم";
+
+    if(shorts>=3) agreement="هم‌جهتی نزولی در چند تایم‌فریم";
+
+    cards.push(`<div class="card"><h3>${item.symbol.name} (${item.symbol.s})</h3><p>${agreement}</p></div>`);
+
+    for(const r of item.results){
+
+      if(r.analysis){
+
+        cards.push(signalCard(item.symbol,r.frame,r.analysis));
+
+        const a=r.analysis;
+
+        if(Math.abs(a.candleMove)>=1.2 || a.volRatio>=2.5){
+
+          sharp.push(`<div class="card"><b>${item.symbol.name} – ${r.frame.label}</b>
+
+          <p>تغییر آخرین کندل: <b class="${a.candleMove>=0?'green':'red'}">${pct(a.candleMove)}</b></p>
+
+          <p>حجم نسبت به میانگین: ${a.volRatio.toFixed(1)} برابر</p>
+
+          <p class="yellow">حرکت غیرعادی؛ قبل از ورود، منتظر تأیید بمان.</p></div>`);
+
+        }
+
+      }else{
+
+        cards.push(`<div class="card"><b>${item.symbol.name} – ${r.frame.label}</b><p class="error">داده دریافت نشد: ${r.error}</p></div>`);
+
+      }
+
+    }
+
+  }
+
+  $("signals").innerHTML=cards.join("");
+
+  $("sharp").innerHTML=sharp.length?sharp.join(""):"در حال حاضر حرکت شارپ قابل‌توجهی در داده‌های بررسی‌شده شناسایی نشد.";
+
+}
+
+async function refreshAll(){
+
+  const btn=$("refreshBtn");
+
+  btn.disabled=true;
+
+  $("status").textContent="در حال به‌روزرسانی...";
+
+  await Promise.allSettled([loadNobitex(),loadGlobal(),loadSignals()]);
+
+  $("status").textContent="آخرین بررسی: "+new Date().toLocaleTimeString("fa-IR");
+
+  btn.disabled=false;
+
+}
+
+refreshAll();
+
+setInterval(refreshAll,300000);
+
 </script>
-</main>
+
 </body>
+
 </html>
